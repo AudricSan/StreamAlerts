@@ -96,6 +96,7 @@ const Config = (() => {
     streamLabel: { enabled: true, pollInterval: 5000 },
     sticker:     { enabled: true, pollInterval: 3000 },
     ticker:      { enabled: true, pollInterval: 5000, speed: 60 },
+    giveaway:    { enabled: false, pollInterval: 1000 },
 
     // ── Améliorations chat ──────────────────────────────────────
     // (chat.filterMode, batchSameUser, etc. fusionnés dans la section chat via _merge)

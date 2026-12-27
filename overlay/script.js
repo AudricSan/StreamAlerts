@@ -40,6 +40,7 @@ var ZONE_DEFS = {
   streamLabel:    { id: 'zone-stream-label',     aliases: ['label','streamlabel'] },
   sticker:        { id: 'zone-sticker',          aliases: ['sticker','image'] },
   ticker:         { id: 'zone-ticker',           aliases: ['ticker','annonce'] },
+  giveaway:       { id: 'zone-giveaway',         aliases: ['giveaway','tirage','roue'] },
 };
 
 /* ── Instances des composants ──────────────────────────────
@@ -69,6 +70,7 @@ var COMPONENTS = {
   streamLabel:    window.StreamLabel,
   sticker:        window.Sticker,
   ticker:         window.Ticker,
+  giveaway:       window.Giveaway,
 };
 
 /* ── Bootstrap ─────────────────────────────────────────────── */

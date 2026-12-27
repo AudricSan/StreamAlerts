@@ -3,10 +3,38 @@
         "websocket": "ws:\/\/127.0.0.1:8080",
         "websocketPassword": "uZS0LLd2W6eL5y1m"
     },
+    "layout": {
+        "rootScale": 1,
+        "safeMargin": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+        },
+        "reduceMotion": false,
+        "chatFontScale": 1,
+        "globalFontScale": 1
+    },
     "alerts": {
         "enabled": true,
         "displayDuration": 5500,
         "pollInterval": 500,
+        "sounds": {
+            "enabled": false,
+            "volume": 0.8,
+            "mute": false,
+            "byType": {
+                "follow": "follow.mp3",
+                "sub": "sub.mp3",
+                "resub": "sub.mp3",
+                "giftsub": "giftsub.mp3",
+                "raid": "raid.mp3",
+                "bits": "bits.mp3",
+                "donation": "donation.mp3",
+                "channelpoints": "",
+                "hype_train": ""
+            }
+        },
         "opacity": 100,
         "left": 628,
         "bottom": 216,
@@ -17,6 +45,15 @@
         "msgLifetime": 999999999,
         "maxMessages": 27,
         "pollInterval": 300,
+        "filterMode": "off",
+        "filterList": [],
+        "filterCaseSensitive": false,
+        "dimModCommands": false,
+        "dimBotCommands": false,
+        "hideCommands": false,
+        "highlightMentions": [],
+        "batchSameUser": false,
+        "batchWindowMs": 10000,
         "opacity": 100,
         "right": 0,
         "bottom": 19,
@@ -137,6 +174,24 @@
         "top": 125,
         "width": 300
     },
+    "lastRaid": {
+        "enabled": true,
+        "pollInterval": 2000
+    },
+    "channelInfo": {
+        "enabled": true,
+        "pollInterval": 10000
+    },
+    "staleMonitor": {
+        "enabled": false,
+        "wsThreshold": 30,
+        "dataThreshold": 120,
+        "watchFiles": [
+            "chat",
+            "viewers"
+        ],
+        "debugOnly": true
+    },
     "scene": {
         "enabled": true,
         "defaultScene": "",
@@ -151,5 +206,88 @@
             "[CAM]": {}
         },
         "filterRules": {}
+    },
+    "scenePresets": {
+        "enabled": false,
+        "presets": {
+            "Gameplay": {
+                "chat": true,
+                "alerts": true,
+                "goal": true,
+                "subtrain": true,
+                "countdown": false,
+                "leaderboard": false
+            },
+            "Just Chatting": {
+                "chat": true,
+                "alerts": true,
+                "goal": false,
+                "subtrain": false,
+                "countdown": false,
+                "leaderboard": true
+            },
+            "BRB": {
+                "chat": false,
+                "alerts": false,
+                "goal": false,
+                "subtrain": false,
+                "countdown": true,
+                "leaderboard": false
+            },
+            "Starting Soon": {
+                "chat": false,
+                "alerts": false,
+                "goal": false,
+                "subtrain": false,
+                "countdown": true,
+                "leaderboard": false
+            },
+            "Ending": {
+                "chat": true,
+                "alerts": false,
+                "goal": true,
+                "subtrain": false,
+                "countdown": false,
+                "leaderboard": true
+            }
+        }
+    },
+    "quote": {
+        "enabled": true,
+        "pollInterval": 5000
+    },
+    "streamLabel": {
+        "enabled": true,
+        "pollInterval": 5000
+    },
+    "sticker": {
+        "enabled": true,
+        "pollInterval": 3000
+    },
+    "ticker": {
+        "enabled": true,
+        "pollInterval": 5000,
+        "speed": 60
+    },
+    "giveaway": {
+        "enabled": false,
+        "pollInterval": 1000
+    },
+    "labels": {
+        "goal": "Objectif",
+        "viewers": "Spectateurs",
+        "uptime": "En direct depuis",
+        "queue": "File d'attente",
+        "session": "Session",
+        "leaderboard": "Classement",
+        "nowplaying": "En écoute",
+        "subtrain": "Sub Train",
+        "lastFollow": "Dernier follow",
+        "lastSub": "Dernier sub",
+        "lastRaid": "Dernier raid",
+        "countdown": "Compte à rebours",
+        "ticker": "",
+        "quote": "",
+        "streamLabel": ""
     }
 }

@@ -18,6 +18,7 @@
   <!-- CSS global + par composant -->
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/alerts.css">
+  <link rel="stylesheet" href="styles/last-events.css">
   <link rel="stylesheet" href="styles/chat.css">
   <link rel="stylesheet" href="styles/goals.css">
   <link rel="stylesheet" href="styles/subtrain.css">
@@ -36,6 +37,7 @@
   <link rel="stylesheet" href="styles/stream-label.css">
   <link rel="stylesheet" href="styles/sticker.css">
   <link rel="stylesheet" href="styles/ticker.css">
+  <link rel="stylesheet" href="styles/giveaway.css">
 </head>
 <body>
 
@@ -173,6 +175,12 @@
   ════════════════════════════════════════════════════ -->
   <div id="zone-ticker"></div>
 
+  <!-- ═══════════════════════════════════════════════════
+       ZONE : Giveaway / Roue de tirage
+       Données : data/giveaway.json
+  ════════════════════════════════════════════════════ -->
+  <div id="zone-giveaway"></div>
+
   <!-- Barre de raccourcis clavier (générée par keyboard-tester.js) -->
   <div id="test-hint"></div>
 
@@ -230,6 +238,7 @@
   <script src="components/stream-label.js"></script>
   <script src="components/sticker.js"></script>
   <script src="components/ticker.js"></script>
+  <script src="components/giveaway.js"></script>
 
   <!-- 5. DEV (toujours chargés — actifs uniquement si ?debug=1) -->
   <script src="dev/keyboard-tester.js"></script>

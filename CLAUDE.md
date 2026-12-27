@@ -511,6 +511,45 @@ Use camelCase:
 
 ---
 
+## Local Development & Testing
+
+There is no build step, package manager, linter, or automated test runner in this repository (no `package.json`). "Running" the project means serving it through XAMPP and exercising it in a browser:
+
+* Start Apache in the XAMPP control panel.
+* Overlay: `http://localhost/StreamAlerts/overlay/` — press keyboard shortcuts (see `overlay/dev/keyboard-tester.js`) to inject fake data per component.
+* Debug overlay: `http://localhost/StreamAlerts/overlay/?debug=1` — shows WebSocket state, active pollers, live logs.
+* Config panel: `http://localhost/StreamAlerts/config/`
+* Health/diagnostics: `http://localhost/StreamAlerts/health/` (add `?format=json` for a machine-readable status of every JSON file: exists / valid / fresh).
+
+There is no unit or e2e test suite checked into the repo. Validation is manual: walk through `docs/testing-checklist.md` (startup, debug panel, each widget's keyboard shortcut, missing/malformed JSON, WebSocket disconnect, OBS reload) after any change. `docs/json-contracts.md` is the source of truth for the required/optional fields of every file under `overlay/data/`; update it whenever a JSON contract changes.
+
+Note: `.claude/agents/qa.md` and `.claude/agents/dev.md` describe a generic stack (Vitest, Playwright, ES modules, DDD folder layout, ESLint/Prettier, npm scripts) that does **not** exist in and does not apply to this repo. Where those agent definitions conflict with the constraints in this file, this file (and the actual codebase) wins — this is a vanilla, moduleless, dependency-free project.
+
+---
+
+## Task Workflow (`Tasks/`)
+
+Feature work is tracked as Markdown files that move between folders instead of an external issue tracker:
+
+```text
+Tasks/backlog/   → not started
+Tasks/running/   → in progress
+Tasks/review/    → awaiting Tech Lead approval
+Tasks/done/      → completed
+Tasks/archive/   → archived
+```
+
+The filesystem location of a task file *is* its status — moving the file is how status changes. Custom slash commands drive this: `/add-task` creates a backlog entry, `/start-task` (PO) picks the next task and moves it to `running`, `/update-task` edits/re-files an existing task. Roles are split across agents in `.claude/agents/` (and mirrored in `.ai/agents/`):
+
+* **po** — grooms `Tasks/`, starts the next task, decides if a review pass is required.
+* **dev** — implements the task, then moves it to `Tasks/review/` (if review requested) or `Tasks/done/`.
+* **tech-lead** — only acts on tasks in `Tasks/review/`; approves to `Tasks/done/` or bounces back to `Tasks/running/` with concrete corrections.
+* **qa** — writes/runs tests and records results on the task file (see caveat above: no test runner is actually wired up yet).
+
+`Tasks/rebuild-from-zero/` is a separate, numbered reference set of specs describing how to reconstruct the whole overlay from scratch feature-by-feature — treat it as historical/architectural reference, not an active backlog.
+
+---
+
 ## Debug Mode
 
 Debug mode is enabled via:
@@ -550,7 +589,7 @@ Always verify:
 7. Code is compatible with Chromium 90
 8. New files are referenced in `index.html`
 9. New config keys have defaults
-10. README and CLAUDE.md stay consistent
+10. README, CLAUDE.md and GEMINI.md stay consistent
 
 ---
 

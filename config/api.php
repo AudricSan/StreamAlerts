@@ -20,6 +20,8 @@ const ALLOWED = [
     'last_raid',
     'channel_info',
     'heartbeat',
+    'quote', 'ticker', 'sticker', 'stream_label',
+    'goals_multi', 'giveaway',
 ];
 
 $DATA_DIR = realpath(__DIR__ . '/../overlay/data');

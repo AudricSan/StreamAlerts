@@ -1,0 +1,95 @@
+/* ============================================================
+   styles/giveaway.css — Roue de giveaway
+   Zone : #zone-giveaway
+   ============================================================ */
+
+.giveaway-card {
+  background: rgba(30, 20, 50, 0.88);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-width: 220px;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+
+.giveaway-title {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255, 215, 0, 0.75);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ── Liste des participants ─────────────────────────────── */
+
+.giveaway-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.giveaway-entry {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.giveaway-more {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  padding-top: 4px;
+  font-style: italic;
+}
+
+/* ── Animation de tirage ─────────────────────────────────── */
+
+.giveaway-card--spin {
+  border-color: rgba(255, 215, 0, 0.5);
+  text-align: center;
+}
+
+.giveaway-spinning {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #FFD700;
+  padding: 8px 0;
+  animation: giveaway-flash 0.1s step-end infinite;
+}
+
+@keyframes giveaway-flash {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ── Gagnant ─────────────────────────────────────────────── */
+
+.giveaway-card--winner {
+  border-color: rgba(255, 215, 0, 0.7);
+  background: rgba(30, 20, 50, 0.95);
+  text-align: center;
+}
+
+.giveaway-winner {
+  font-family: var(--font-display), var(--font-body);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  padding: 8px 0;
+  word-break: break-word;
+}

@@ -255,6 +255,11 @@ class ChatComponent extends BaseComponent {
         extraEl.textContent = data.message;
         this._lastMsgEl.appendChild(extraEl);
         this._lastMsgTime = now;
+        // Prolonge le timer de l'élément parent pour couvrir le message batchisé
+        var self = this;
+        var batchEl = this._lastMsgEl;
+        clearTimeout(batchEl._expiryTimer);
+        batchEl._expiryTimer = setTimeout(function() { self._removeMessage(batchEl, false); }, self._msgLifetime);
         return;
       }
     }

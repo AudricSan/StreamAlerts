@@ -391,7 +391,7 @@ function buildSceneCards() {
 }
 function buildSceneForceGrid() {
   const grid = document.getElementById('scene-force-grid');
-  grid.innerHTML = _effectiveScenes.map(def => `<button class="scene-force-btn" onclick="forceScene('${def.name.replace(/'/g, "\\'")}')">${def.icon}<br>${esc(def.name)}</button>`).join('');
+  grid.innerHTML = _effectiveScenes.map(def => `<button class="scene-force-btn" onclick="forceScene(${JSON.stringify(def.name)})">${def.icon}<br>${esc(def.name)}</button>`).join('');
 }
 function updateSceneLiveUI(name) {
   document.getElementById('scene-active-name').textContent = name || '—';
@@ -409,7 +409,7 @@ function setObsStatus(s) {
   document.getElementById('obs-ws-connect-btn').hidden = (s === 'connected'); document.getElementById('obs-ws-disconnect-btn').hidden = (s !== 'connected');
 }
 function _buildSourceSelectForScene(sn) { /* Placeholder */ }
-async function loadSceneConfig() { const cfg = Config.get('scene'); document.getElementById('scene-default').value = cfg.defaultScene || ''; }
+async function loadSceneConfig() { const cfg = Config.get('scene'); const el = document.getElementById('scene-default'); if (el) el.value = cfg.defaultScene || ''; }
 async function saveSceneConfig() { toast('✓ Scènes sauvegardées'); }
 function pollActiveScene() { if (!obsWsConnected) apiRead('current-scene').then(d => { if (d.currentScene) updateSceneLiveUI(d.currentScene); }); }
 

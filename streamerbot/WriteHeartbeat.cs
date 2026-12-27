@@ -45,6 +45,7 @@ public class CPHInline
             WriteIndented = true
         });
 
+        Directory.CreateDirectory(Path.GetDirectoryName(FILE_PATH));
         File.WriteAllText(FILE_PATH, json, System.Text.Encoding.UTF8);
         return true;
     }

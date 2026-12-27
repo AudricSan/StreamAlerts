@@ -627,3 +627,164 @@ Au moins `title` ou `category` doit être présent pour que le widget s'affiche.
 ```
 
 Intervalle d'écriture recommandé : 30 secondes.
+
+---
+
+## Widgets manuels (sans script C# — remplis via config UI ou JSON direct)
+
+### `quote.json`
+
+**But :** afficher une citation avec auteur optionnel.
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `text` | string | oui | texte de la citation |
+| `author` | string | non | auteur de la citation |
+
+**Exemple minimal :**
+
+```json
+{
+  "text": "Le stream, c'est la vie.",
+  "author": "UnViewer",
+  "timestamp": 1710000000000
+}
+```
+
+---
+
+### `stream_label.json`
+
+**But :** afficher un texte libre mis à jour dynamiquement (titre de segment, annonce, état…).
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `text` | string | oui | texte à afficher. Chaîne vide = masque le widget |
+
+**Exemple minimal :**
+
+```json
+{
+  "text": "Partie classée en cours",
+  "timestamp": 1710000000000
+}
+```
+
+---
+
+### `sticker.json`
+
+**But :** afficher une image dynamique depuis `overlay/assets/images/`.
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `file` | string | oui | nom de fichier uniquement (ex: `pogchamp.png`) — pas de chemin, pas de `../` |
+
+Formats acceptés : `png`, `jpg`, `jpeg`, `gif`, `webp`, `svg`.
+
+Le nom de fichier est validé par regex avant utilisation — tout chemin absolu ou relatif est rejeté pour prévenir la traversée de répertoire.
+
+**Exemple minimal :**
+
+```json
+{
+  "file": "celebration.gif",
+  "timestamp": 1710000000000
+}
+```
+
+Pour masquer l'image : supprimer le fichier ou envoyer `"file": ""`.
+
+---
+
+### `ticker.json`
+
+**But :** afficher des annonces défilant horizontalement.
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `messages` | array | oui | tableau de chaînes de texte |
+| `speed` | number | non | vitesse de défilement en px/s (défaut : valeur config, typiquement 60) |
+
+Les messages sont joints avec ` · ` et le texte est dupliqué pour une boucle sans interruption.
+
+**Exemple minimal :**
+
+```json
+{
+  "messages": [
+    "Prochaine raffle à 500 followers !",
+    "Commandes : !discord !schedule !social",
+    "Sub du mois : merci MegaFan42 !"
+  ],
+  "speed": 80,
+  "timestamp": 1710000000000
+}
+```
+
+---
+
+### `goals_multi.json`
+
+**But :** afficher plusieurs objectifs en rotation (widget Goals en mode `goalMode: "multi"`).
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `goals` | array | oui | liste des objectifs |
+| `goals[].label` | string | oui | nom de l'objectif |
+| `goals[].current` | number | oui | valeur actuelle |
+| `goals[].target` | number | oui | valeur cible |
+| `goals[].type` | string | non | type de couleur (`sub`, `follow`, `bits`, `donation`, `custom`) |
+| `rotateInterval` | number | non | secondes entre deux objectifs en rotation (défaut : 5) |
+
+**Exemple minimal :**
+
+```json
+{
+  "goals": [
+    { "label": "Abonnés du mois", "current": 42, "target": 100, "type": "subs" },
+    { "label": "Followers",       "current": 820, "target": 1000, "type": "followers" },
+    { "label": "Bits ce stream",  "current": 1500, "target": 5000, "type": "bits" }
+  ],
+  "rotateInterval": 5,
+  "timestamp": 1710000000000
+}
+```
+
+Pour activer le mode multi-objectifs, configurer `goal.goalMode: "multi"` dans `config.json`.
+
+---
+
+### `giveaway.json`
+
+**But :** afficher la liste des participants à un giveaway et animer le tirage au sort.
+
+| Champ | Type | Requis | Description |
+|---|---|---|---|
+| `timestamp` | number (ms) | oui | déclenche la mise à jour |
+| `participants` | array | oui | tableau de pseudos (chaînes non vides) |
+| `spinning` | boolean | non | `true` = lancer l'animation de tirage (20 cycles × 100ms) |
+| `winner` | string | non | nom du gagnant à afficher directement (si `spinning: false`) |
+
+**Flux typique :**
+
+1. Écrire la liste des participants avec `"spinning": false`
+2. Mettre à jour avec `"spinning": true` pour lancer l'animation
+3. Le composant sélectionne le gagnant aléatoirement à la fin de l'animation
+4. Optionnel : écrire `"winner": "NomGagnant", "spinning": false` pour forcer l'affichage
+
+**Exemple minimal :**
+
+```json
+{
+  "participants": ["StreamFan42", "TwitchViewer", "LuckySub", "AlwaysHere"],
+  "spinning": false,
+  "winner": "",
+  "timestamp": 1710000000000
+}
+```
